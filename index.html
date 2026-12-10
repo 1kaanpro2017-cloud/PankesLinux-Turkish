@@ -3,91 +3,256 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Pankes Linux ISO dosyasını indirin.">
-  <meta name="theme-color" content="#0b1020">
-  <title>Pankes Linux — İndir</title>
+  <meta name="description" content="Pankes Linux - LFS tabanlı bağımsız, 64-bit özel masaüstü Linux dağıtımı.">
+  <meta name="theme-color" content="#090d18">
+  <title>Pankes Linux — Türk Linux Dağıtımı</title>
   <style>
     :root {
-      color-scheme: dark;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #0b1020;
-      color: #f5f3ff;
+      --bg: #090d18;
+      --surface: #111729;
+      --surface-2: #171e35;
+      --text: #f6f7fb;
+      --muted: #abb4ca;
+      --accent: #9f87ff;
+      --accent-2: #7057db;
+      --border: rgba(255, 255, 255, .10);
     }
+
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      background: radial-gradient(ellipse at 50% 20%, #5b21b655, transparent 55%), #0b1020;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(112, 87, 219, .18), transparent 28%),
+        radial-gradient(circle at 10% 70%, rgba(159, 135, 255, .08), transparent 24%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
     }
-    main {
-      width: min(680px, 100%);
-      padding: clamp(28px, 7vw, 56px);
-      border: 1px solid #ffffff20;
-      border-radius: 24px;
-      background: #121a2eee;
-      text-align: center;
-      box-shadow: 0 24px 80px #0005;
+
+    a { color: inherit; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 13, 24, .82);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
     }
+
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-weight: 800; }
     .logo {
-      width: 64px;
-      height: 64px;
-      display: grid;
-      place-items: center;
-      margin: 0 auto 22px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #c4b5fd, #7c3aed);
-      color: white;
-      font-size: 32px;
-      font-weight: 800;
+      width: 40px; height: 40px; display: grid; place-items: center;
+      border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 24px rgba(112, 87, 219, .28); font-size: 21px;
     }
+    .nav-links { display: flex; gap: 22px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; }
+    .nav-links a:hover { color: var(--text); }
+
+    .hero { min-height: 590px; display: grid; align-items: center; padding: 80px 0; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 42px; align-items: center; }
     .tag {
-      color: #c4b5fd;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px;
+      padding: 7px 12px; border: 1px solid var(--border); border-radius: 999px;
+      color: #c4b5fd; background: rgba(159, 135, 255, .06); font-size: 13px;
     }
-    h1 { margin: 12px 0; font-size: clamp(38px, 8vw, 58px); letter-spacing: -.04em; }
-    p { max-width: 500px; margin: 0 auto; color: #b7c0d4; line-height: 1.7; }
-    .download {
-      display: inline-block;
-      margin: 30px 0 16px;
-      padding: 15px 24px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #a78bfa, #7c3aed);
-      color: white;
-      font-weight: 750;
-      text-decoration: none;
-      transition: transform .2s, filter .2s;
+    h1 { margin: 0; font-size: clamp(48px, 8vw, 82px); line-height: 1; letter-spacing: -.055em; }
+    .lead { max-width: 610px; margin: 24px 0 28px; color: var(--muted); font-size: 19px; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .button {
+      display: inline-flex; min-height: 52px; align-items: center; justify-content: center;
+      padding: 0 21px; border: 1px solid transparent; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: white; font-weight: 750; text-decoration: none;
+      box-shadow: 0 12px 30px rgba(112, 87, 219, .24); transition: .2s;
     }
-    .download:hover { transform: translateY(-2px); filter: brightness(1.12); }
-    .hint { font-size: 13px; }
-    footer { margin-top: 40px; color: #8792aa; font-size: 13px; }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .button-secondary { background: var(--surface); border-color: var(--border); box-shadow: none; }
+
+    .hero-panel {
+      padding: 22px; border: 1px solid var(--border); border-radius: 20px;
+      background: linear-gradient(145deg, rgba(23, 30, 53, .96), rgba(17, 23, 41, .96));
+    }
+    .terminal-bar { display: flex; gap: 7px; margin-bottom: 18px; }
+    .terminal-bar span { width: 9px; height: 9px; border-radius: 50%; background: #4d566e; }
+    .terminal-bar span:first-child { background: #ff7180; }
+    .terminal-bar span:nth-child(2) { background: #ffd166; }
+    .terminal-bar span:nth-child(3) { background: #63d69b; }
+    .terminal-code { margin: 0; color: #cbd3e8; font: 14px/1.9 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .terminal-code strong { color: #c4b5fd; }
+
+    section { padding: 66px 0; }
+    .section-title { margin: 0 0 24px; font-size: clamp(32px, 5vw, 44px); letter-spacing: -.035em; }
+    .section-subtitle { max-width: 680px; margin: -12px 0 28px; color: var(--muted); }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .feature-card {
+      min-height: 180px; padding: 22px; border: 1px solid var(--border); border-radius: 16px;
+      background: rgba(17, 23, 41, .78);
+    }
+    .feature-icon { color: #c4b5fd; font-size: 22px; }
+    .feature-card h3 { margin: 12px 0 6px; }
+    .feature-card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .spec-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 18px; }
+    table { width: 100%; border-collapse: collapse; background: rgba(17, 23, 41, .72); }
+    th, td { padding: 16px 20px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { width: 36%; color: var(--muted); font-weight: 650; }
+    tr:last-child th, tr:last-child td { border-bottom: 0; }
+    td { color: #e6e9f3; }
+
+    .project {
+      display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center;
+      padding: 28px; border: 1px solid var(--border); border-radius: 18px;
+      background: linear-gradient(135deg, rgba(159, 135, 255, .10), rgba(17, 23, 41, .88));
+    }
+    .project h2 { margin: 0 0 6px; }
+    .project p { margin: 0; color: var(--muted); }
+
+    footer { margin-top: 30px; border-top: 1px solid var(--border); color: var(--muted); }
+    .footer-inner { min-height: 82px; display: flex; align-items: center; justify-content: space-between; gap: 20px; font-size: 14px; }
+
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-panel { display: none; }
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      .project { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .container { width: min(100% - 28px, 1120px); }
+      .nav-links { display: none; }
+      .hero { min-height: auto; padding: 70px 0; }
+      h1 { font-size: 48px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      th, td { padding: 14px 12px; }
+      th { width: 42%; }
+      .footer-inner { flex-direction: column; justify-content: center; align-items: flex-start; padding: 18px 0; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <div class="logo" aria-hidden="true">P</div>
-    <div class="tag">Linux dağıtımı</div>
-    <h1>Pankes Linux</h1>
-    <p>
-      Pankes Linux ISO dosyasını indirmek için aşağıdaki düğmeye tıklayın.
-      Kuruluma başlamadan önce önemli dosyalarınızı yedeklemeyi unutmayın.
-    </p>
-    <a
-      class="download"
-      href="https://drive.google.com/file/d/1qesZo1lQYq5zKC0GjhBqnqcmNRZDTFuT/view?usp=sharing"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      ISO’yu indir
-    </a>
-    <p class="hint">Google Drive açılırsa dosya sayfasındaki indirme düğmesini kullanın.</p>
-    <footer>© <span id="year"></span> Pankes Linux</footer>
+  <header>
+    <nav class="container" aria-label="Ana navigasyon">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true">P</span>
+        <span>Pankes Linux</span>
+      </a>
+      <div class="nav-links">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#sistem">Sistem</a>
+        <a href="#indir">İndir</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="tag">LFS tabanlı • 64-bit • Bağımsız dağıtım</span>
+          <h1>Pankes Linux</h1>
+          <p class="lead">
+            Linux From Scratch temelli, x86_64 mimarisi için tasarlanmış bağımsız bir Linux dağıtımı.
+            Bilgisayar ve sanal makine deneyimi için özgün bir masaüstü sunar.
+          </p>
+          <div class="actions" id="indir">
+            <a class="button" href="https://drive.google.com/file/d/1qesZo1lQYq5zKC0GjhBqnqcmNRZDTFuT/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              ISO’yu indir
+            </a>
+            <a class="button button-secondary" href="#sistem">Sistem özellikleri</a>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Pankes Linux sistem özeti">
+          <div class="terminal-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <pre class="terminal-code"><strong>pankes@linux:~$</strong> uname -m
+x86_64
+
+<strong>pankes@linux:~$</strong> ostree-info
+Pankes Linux
+Linux From Scratch tabanlı
+Özel masaüstü ortamı</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellikler">
+      <div class="container">
+        <h2 class="section-title">Öne çıkan özellikler</h2>
+        <p class="section-subtitle">Pankes Linux; temel yapı, mimari ve masaüstü deneyimini tek projede birleştirir.</p>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">◆</div>
+            <h3>LFS tabanlı</h3>
+            <p>Linux From Scratch temeli üzerinde geliştirilen bağımsız bir yapı.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">64</div>
+            <h3>x86_64 mimari</h3>
+            <p>Modern 64-bit bilgisayar ve sanal makine desteği için tasarlanmıştır.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">▣</div>
+            <h3>Özel masaüstü</h3>
+            <p>Pankes Linux’a özel masaüstü deneyimi ve kullanım düzeni.</p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon">▸</div>
+            <h3>Önyüklenebilir ISO</h3>
+            <p>Kurulum ve canlı kullanım için hazırlanmış ISO sistemi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="sistem">
+      <div class="container">
+        <h2 class="section-title">Sistem özellikleri</h2>
+        <div class="spec-wrap">
+          <table>
+            <tbody>
+              <tr><th>İşletim sistemi</th><td>Pankes Linux</td></tr>
+              <tr><th>Temel</th><td>Linux From Scratch (LFS)</td></tr>
+              <tr><th>Mimari</th><td>x86_64 (64-bit)</td></tr>
+              <tr><th>Dağıtım türü</th><td>Bağımsız Linux dağıtımı</td></tr>
+              <tr><th>Masaüstü</th><td>Özel tasarım</td></tr>
+              <tr><th>Hedef</th><td>Bilgisayar ve sanal makine</td></tr>
+              <tr><th>ISO</th><td>Önyüklenebilir ISO</td></tr>
+              <tr><th>Sanallaştırma</th><td>VirtualBox</td></tr>
+              <tr><th>Geliştirme ortamı</th><td>Windows 10/11</td></tr>
+              <tr><th>WSL</th><td>Kullanılmayacak</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="project">
+          <div>
+            <h2>İndirmeye hazır</h2>
+            <p>Proje: Pankes Linux · Geliştirici: Kaan</p>
+          </div>
+          <a class="button" href="https://drive.google.com/file/d/1qesZo1lQYq5zKC0GjhBqnqcmNRZDTFuT/view?usp=sharing" target="_blank" rel="noopener noreferrer">ISO dosyasını aç</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Pankes Linux</span>
+      <span>Geliştirici: Kaan</span>
+    </div>
+  </footer>
+
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
